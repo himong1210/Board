@@ -1,0 +1,22 @@
+-- Oracle 계정 생성   spring/1234
+PS C:\Windows\system32> cd \
+PS C:\> docker exec -it oracle21c bash
+bash-4.4$ sqlplus / as sysdba
+SQL>  ALTER SESSION SET "_ORACLE_SCRIPT"=true;
+SQL>  CREATE USER SPRING IDENTIFIED BY 1234;
+SQL>  GRANT CONNECT, RESOURCE TO SPRING;
+SQL>  ALTER USER SPRING DEFAULT TABLESPACE USERS QUOTA UNLIMITED ON USERS;
+
+SQLDEVELOPER 로 접속
+
+CREATE TABLE  MENUS 
+(
+	MENU_ID    VARCHAR2(6)  PRIMARY  KEY  -- 메뉴아이디   
+  , MENU_NAME  VARCHAR2(30)               -- 메뉴이름
+  , MENU_SEQ   NUMBER(6)                  -- 메뉴순서		
+) ;
+
+INSERT INTO  MENUS VALUES ('MENU01', 'HTML',       1);
+INSERT INTO  MENUS VALUES ('MENU02', 'CSS',        2);
+INSERT INTO  MENUS VALUES ('MENU03', 'JAVASCRIPT', 3);
+COMMIT;
